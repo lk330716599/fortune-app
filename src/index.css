@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-red-dark font-body m-0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(139, 0, 0, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .chinese-border {
+    @apply border-2 border-red-primary/20 rounded-lg;
+    box-shadow: inset 0 0 20px rgba(139, 0, 0, 0.05);
+  }
+
+  .gold-text {
+    @apply text-gold font-title;
+    text-shadow: 0 1px 2px rgba(74, 0, 0, 0.3);
+  }
+
+  .btn-fortune {
+    @apply px-8 py-3 bg-gradient-to-r from-red-primary to-red-dark text-gold-light font-title text-lg rounded-lg
+           transition-all duration-300 hover:shadow-lg hover:shadow-red-primary/30
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    letter-spacing: 0.1em;
+  }
+
+  .card-fortune {
+    @apply bg-white/80 backdrop-blur-sm border border-red-primary/10 rounded-xl p-6
+           shadow-lg shadow-red-primary/5 transition-all duration-300;
+  }
+
+  .decoration-line {
+    @apply h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent my-6;
+  }
+
+  .input-fortune {
+    @apply w-full px-4 py-3 bg-white/90 border border-red-primary/20 rounded-lg
+           focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none
+           transition-all duration-300 font-body text-red-dark;
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B0000;
+  border-radius: 3px;
+}
+
+#root {
+  min-height: 100svh;
+}
